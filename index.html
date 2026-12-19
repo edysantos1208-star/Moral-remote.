@@ -71,9 +71,11 @@ footer {
 <div class="card">
 <h2>📱 Compartilhar meu dispositivo</h2>
 <p>Permita que um técnico autorizado ajude você.</p>
-<button onclick="alert('A função de compartilhamento será desenvolvida na próxima etapa.')">
+<button onclick="iniciarSuporte()">
 Iniciar suporte
 </button>
+
+<p id="resultado" style="color:#20d6a0;font-weight:bold;"></p>
 </div>
 
 <div class="card">
@@ -88,7 +90,12 @@ Iniciar suporte
 Moral Remote © 2026
 </footer>
 
-<script>
+<script>function iniciarSuporte() {
+  const codigo = Math.floor(100000 + Math.random() * 900000);
+
+  document.getElementById("resultado").innerHTML =
+    "Seu código de acesso: " + codigo;
+}
 function conectar() {
   const codigo = document.getElementById("codigo").value.trim();
 

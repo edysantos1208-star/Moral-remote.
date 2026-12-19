@@ -91,24 +91,28 @@ Iniciar suporte
 Moral Remote © 2026
 </footer>
 
-<script>function iniciarSuporte(),function copiarCodigo() {
-  const texto = document.getElementById("resultado").innerText;
-  const codigo = texto.replace("Seu código de acesso: ", "");
 
-  if (!codigo) {
+<script>
+let codigoAtual = "";
+
+function iniciarSuporte() {
+  codigoAtual = Math.floor(100000 + Math.random() * 900000);
+
+  document.getElementById("resultado").innerText =
+    "Seu código de acesso: " + codigoAtual;
+}
+
+function copiarCodigo() {
+  if (!codigoAtual) {
     alert("Gere um código primeiro!");
     return;
   }
 
-  navigator.clipboard.writeText(codigo)
+  navigator.clipboard.writeText(String(codigoAtual))
     .then(() => alert("Código copiado com sucesso!"))
     .catch(() => alert("Não foi possível copiar. Copie manualmente."));
-} {
-  const codigo = Math.floor(100000 + Math.random() * 900000);
-
-  document.getElementById("resultado").innerHTML =
-    "Seu código de acesso: " + codigo;
 }
+
 function conectar() {
   const codigo = document.getElementById("codigo").value.trim();
 
@@ -118,9 +122,10 @@ function conectar() {
   }
 
   alert("Código recebido: " + codigo +
-  ". A conexão remota será implementada na próxima etapa.");
+    ". A conexão remota será implementada na próxima etapa.");
 }
 </script>
+
 
 </body>
 </html>

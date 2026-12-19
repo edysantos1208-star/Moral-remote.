@@ -1,76 +1,106 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moral Remote</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-            text-align: center;
-        }
-
-        header {
-            background: #17243a;
-            padding: 25px;
-        }
-
-        h1 {
-            color: #28d7a0;
-        }
-
-        .container {
-            padding: 25px;
-        }
-
-        .card {
-            background: #1d2c43;
-            padding: 25px;
-            border-radius: 15px;
-            margin: 20px auto;
-            max-width: 400px;
-        }
-
-        button {
-            background: #28d7a0;
-            color: #101827;
-            border: none;
-            padding: 14px 25px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moral Remote</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #08111f;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 30px 15px;
+  background: #101e33;
+}
+h1 {
+  color: #20d6a0;
+  font-size: 30px;
+}
+main {
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.card {
+  background: #14243a;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #16bd91;
+  color: #061b19;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 12px;
+  font-size: 16px;
+}
+footer {
+  color: #9aabc0;
+  padding: 20px;
+}
+</style>
 </head>
-
 <body>
 
 <header>
-    <h1>MORAL REMOTE</h1>
-    <p>Suporte técnico remoto</p>
+<h1>MORAL REMOTE</h1>
+<p>Suporte técnico remoto</p>
 </header>
 
-<div class="container">
-
-    <div class="card">
-        <h2>Compartilhar meu dispositivo</h2>
-        <p>Prepare seu dispositivo para receber suporte técnico.</p>
-        <button>Iniciar suporte</button>
-    </div>
-
-    <div class="card">
-        <h2>Conectar a outro dispositivo</h2>
-        <p>Área para inserir o código de conexão.</p>
-        <input type="text" placeholder="Digite o código">
-        <br><br>
-        <button>Conectar</button>
-    </div>
-
+<main>
+<div class="card">
+<h2>📱 Compartilhar meu dispositivo</h2>
+<p>Permita que um técnico autorizado ajude você.</p>
+<button onclick="alert('A função de compartilhamento será desenvolvida na próxima etapa.')">
+Iniciar suporte
+</button>
 </div>
+
+<div class="card">
+<h2>💻 Conectar a um dispositivo</h2>
+<p>Digite o código fornecido pelo outro dispositivo.</p>
+<input type="text" id="codigo" placeholder="Digite o código de acesso">
+<button onclick="conectar()">Conectar</button>
+</div>
+</main>
+
+<footer>
+Moral Remote © 2026
+</footer>
+
+<script>
+function conectar() {
+  const codigo = document.getElementById("codigo").value.trim();
+
+  if (!codigo) {
+    alert("Digite o código de acesso.");
+    return;
+  }
+
+  alert("Código recebido: " + codigo +
+  ". A conexão remota será implementada na próxima etapa.");
+}
+</script>
 
 </body>
 </html>

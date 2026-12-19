@@ -113,7 +113,27 @@ function copiarCodigo() {
     .catch(() => alert("Não foi possível copiar. Copie manualmente."));
 }
 
+
 function conectar() {
+  const codigoDigitado = document.getElementById("codigo").value.trim();
+
+  if (!codigoDigitado) {
+    alert("Digite o código de acesso.");
+    return;
+  }
+
+  if (!codigoAtual) {
+    alert("Primeiro gere um código no dispositivo que receberá o suporte.");
+    return;
+  }
+
+  if (codigoDigitado === String(codigoAtual)) {
+    alert("Código correto! Aguardando autorização do dispositivo.");
+  } else {
+    alert("Código incorreto! Verifique e tente novamente.");
+  }
+}
+  {
   const codigo = document.getElementById("codigo").value.trim();
 
   if (!codigo) {

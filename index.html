@@ -76,6 +76,7 @@ Iniciar suporte
 </button>
 
 <p id="resultado" style="color:#20d6a0;font-weight:bold;"></p>
+  <button onclick="copiarCodigo()">Copiar código</button>
 </div>
 
 <div class="card">
@@ -90,7 +91,19 @@ Iniciar suporte
 Moral Remote © 2026
 </footer>
 
-<script>function iniciarSuporte() {
+<script>function iniciarSuporte(),function copiarCodigo() {
+  const texto = document.getElementById("resultado").innerText;
+  const codigo = texto.replace("Seu código de acesso: ", "");
+
+  if (!codigo) {
+    alert("Gere um código primeiro!");
+    return;
+  }
+
+  navigator.clipboard.writeText(codigo)
+    .then(() => alert("Código copiado com sucesso!"))
+    .catch(() => alert("Não foi possível copiar. Copie manualmente."));
+} {
   const codigo = Math.floor(100000 + Math.random() * 900000);
 
   document.getElementById("resultado").innerHTML =
